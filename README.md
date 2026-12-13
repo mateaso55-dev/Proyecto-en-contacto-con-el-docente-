@@ -1,6 +1,10 @@
-Proyecto evaluacion contacto con el docente 
-Mateo Alvarez
+# Proyecto evaluacion contacto con el docente 
+
+# Autor: Mateo Alvarez
+
+# objetivo:
 el objetivo del sistema es un juego del ahorcado en lenguaje Python que, por medio de estructuras condicionales, repetitivas y listas, permita a los usuarios aprender diferentes definiciones de términos de ciberseguridad, esto en diferencia de los primeros avnces del juego en donde unicamente se desarrollo el juego sin un proposito especifico mas que el entendimiento de la codificacion poir parte del progrmador (en este caso mi persona)
+# funcionalidades:
 en cuanto las funcionalidades tenemos 9 elementos principales en cuanto a este aspecto
 1. Menú principal: muestra cuatro opciones de acción: 1- jugar, 2-ver instrucciones, 3-ver el puntaje, 4-salir del juego. estas opciones se repiten a menos que el jugador elija "salir", si en dado caso el usuario o jugador elija otra opción existe un aviso de opción no valida
 2. selección aleatoria de la palabra: en cada ronda se elige al azar una de las 20 palabras del tema de ciberseguridad, tales como MALWARE, PASSWORD, VIRUS, PRINT.
@@ -11,3 +15,5 @@ en cuanto las funcionalidades tenemos 9 elementos principales en cuanto a este a
 7.  Dato educativo: después de terminar una ronda (no importa si el usuario gane o pierda) se muestra la definición de la palabra.}
 8.  Instrucciones: explica las reglas básicas del juego, como el numero de intentos, o el sistema de puntaje.
 9.  Resumen: al final se muestra un resumen de el numero de victorias y el numero de derrotas, ademas de el ´puntaje acumulado durante la sesión.
+# Fecha:
+13/12/2026
