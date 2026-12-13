@@ -30,7 +30,7 @@ while intentos > 0 and "_" in palabra_escondida:
         print("solo debes ingresar solo una letra")    
         continue
     elif not letra.isalpha():
-        print("letra unvalida, intentelo de nuevo")
+        print("letra invalida, intentelo de nuevo")
         continue
     elif letra in letras_usadas:
         print ("ya usasre la letra"+ letra+"intenta con otra ")
@@ -49,3 +49,4 @@ while intentos > 0 and "_" in palabra_escondida:
     else:
         intentos = intentos - 1      # se resta una vida
         print("La letra '" + letra + "' NO esta en la palabra.")
+        
