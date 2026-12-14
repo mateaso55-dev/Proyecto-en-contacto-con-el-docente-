@@ -103,7 +103,7 @@ cantidad_de_errores_permitidos=len(dibujos)-1
 #MARCADORES DE LA SESION
 numero_de_victorias=0
 numero_de_derrotas=0
-toal_de_puntos=0
+total_de_puntos=0
 #MENU PRINCIPAL
 print("/"*80)
 print(" BIENVENIDO AL JUEGO DEL AHORCADO (por mateo alvarez)")
@@ -146,5 +146,64 @@ while not salir:
             print("intentos restantes:", cantidad_de_errores_permitidos-errores)
             #pedir la letra al usuario
             intento=input("ingrese una letra: ".strip().upper())
-            intento=intento.replace("Á", "A").replace()
-                        
+            intento=intento.replace("Á", "A").replace("É","E")
+            intento=intento.replace("Í", "I").replace("Ó","O")
+            intento=intento.replace("Ú", "U").replace("Ü","U")
+            
+            #validacion de la letra ingresada como parte de una estructura condicional 
+            if len(intento) != 1:
+                print (">> debes escribir una sola letra")
+            elif not intento.isalpha():
+                print(">> Solo se permiten letras.")
+            elif intento in letras_correctas or intento in letras_falladas:
+                print(">> Ya probaste la letra " + intento + ". Intenta con otra.")
+            elif intento in palabra:
+                letras_correctas.append(intento)
+                print(">> ¡Bien! La letra", intento, "está en la palabra.")
+            else:
+                letras_falladas.append(intento)
+                errores = errores + 1
+                print(">> La letra", intento, "no está en la palabra.")
+            #comprobacion de el estado de la incognita de la palabra (cuantas letras falta por adivinar)
+            gano=True
+            for letra in palabra:
+                if letra not in letras_correctas:
+                    gano=False
+            #resultado de la ronda
+            if gano:
+                numero_de_victorias = numero_de_victorias + 1
+                puntos_ronda=10+(cantidad_de_errores_permitidos-errores)*5
+                total_de_puntos = total_de_puntos +puntos_ronda
+                print("\n*** ¡GANASTE! La palabra era:", palabra, "***")
+            print("Ganaste", puntos_ronda, "puntos en esta ronda.")
+        else:
+            numero_de_derrotas=numero_de_derrotas+1
+            print(dibujos[cantidad_de_errores_permitidos])
+            print("\n--- PERDISTE. La palabra era:", palabra, "---")
+            
+            #para enseñar al usuario la definicion de las palabras
+            print("¿sabias que?",palabra, "su definicion es: ", significados[indice])
+    elif opcion == "2":
+        print("\n--------------- INSTRUCCIONES ---------------")
+        print("- El programa elige una palabra de ciberseguridad.")
+        print("- Escribe una letra por turno para adivinarla.")
+        print("- Cada letra incorrecta dibuja una parte del ahorcado.")
+        print("- Tienes", cantidad_de_errores_permitidos, "errores permitidos.")
+        print("- Ganas 10 puntos por palabra + 5 por cada intento sobrante.")
+        print("- Al final de cada ronda aprenderás qué significa la palabra.")
+    
+    #puntaje acuulado en la sesion
+    elif opcion == "3":
+        print("\n----------------- PUNTAJE -----------------")
+        print("Victorias:", numero_de_victorias)
+        print("Derrotas: ", numero_de_derrotas)
+        print("Puntos:   ", total_de_puntos)
+    #opcion de salida
+    elif opcion == "4":
+        salir = True
+        print("Resumen final -> Victorias: "), numero_de_victorias
+        print("Gracias por jugar. ¡Protege siempre tus datos!")
+
+    # Opción no válida
+    else:
+        print(">> Opción no válida. Escribe un número del 1 al 4.")
